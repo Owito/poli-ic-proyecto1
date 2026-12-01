@@ -54,6 +54,10 @@ URL_RAMA = "https://github.com/Owito/poli-ic-proyecto1/tree/poli-trabajos/ic-ent
 EJECUCION_ACTIONS = "45919779652"
 URL_EJECUCION = f"https://github.com/Owito/poli-ic-proyecto1/actions/runs/{EJECUCION_ACTIONS}"
 ENLACE_VIDEO = ""
+# TRAVIS_EN_LA_NUBE: False = el documento explica que la ejecución en la nube es la de GitHub Actions (el tutor lo admitió en el
+# encuentro del escenario 7, 30-nov-2026 [00:14:47] a [00:16:11], poli-grabaciones-2s2026\ic\ic-esc7-2026-11-30.txt:81-90).
+# Poner True solo si se activan créditos de Travis CI y se agrega la captura del build en travis-ci.com.
+TRAVIS_EN_LA_NUBE = False
 
 doc = Document()
 
@@ -1120,8 +1124,14 @@ parrafo(f"La ejecución en la nube de Travis CI requiere activar la cuenta con c
         "de .travis.yml ejecutados en el equipo del proyecto, que se repitieron el 26 de noviembre de 2026 con el mismo resultado. Si el "
         "grupo no consigue los créditos, GitHub Actions ejecuta las mismas etapas en la nube y cumple como herramienta equivalente, según "
         "la indicación del tutor citada al comienzo de esta parte.")
-parrafo("[[COMPLETAR (Carlos, al activar la cuenta de Travis CI): captura del build en travis-ci.com con las dos etapas en verde y la "
-        "consola de la etapa contenedores con la respuesta de /salud y las pruebas de integración.]]")
+if TRAVIS_EN_LA_NUBE:
+    parrafo("[[COMPLETAR (Carlos, al activar la cuenta de Travis CI): captura del build en travis-ci.com con las dos etapas en verde y la "
+            "consola de la etapa contenedores con la respuesta de /salud y las pruebas de integración.]]")
+else:
+    parrafo("Esta entrega no incluye una ejecución en travis-ci.com, porque la cuenta necesita créditos y el grupo no los activó. La "
+            "ejecución en la nube es la de GitHub Actions, que se presenta más adelante en esta parte, y el tutor confirmó en el encuentro "
+            "del escenario 7 que, cuando Travis CI exige pago, se puede trabajar con una herramienta similar siempre que el documento "
+            "explique la razón.")
 
 titulo("Codeship y su reemplazo", 2)
 titulo("Qué era Codeship", 3)
@@ -1362,7 +1372,18 @@ parrafo(f"El enunciado pide consolidar las responsabilidades y las opiniones de 
         "persona. Según la consulta a la API de GitHub del 19 de noviembre de 2026, el repositorio tiene, además de la cuenta propietaria, "
         "tres colaboradores con permiso de escritura.", keep=True)
 INTEGRANTES = ["Leonardo Espinosa Rivera", "Daniel Santiago Estupiñán Cruz", "Anyelo Brayan Galindo Delgado", "Jerlinson Fabián Ramos Galíndez"]
-filas_resp = [[n, f"[[COMPLETAR (lo escribe {n}): sus responsabilidades en el proyecto y el segmento del video que presenta]]",
+# Lo que cada integrante escribió en la copia editable del documento que comparte el grupo, copiado literal.
+# Jerlinson: edición anónima por enlace del 30-nov-2026 a las 6:10 p. m. (revisión 12 del Doc).
+APORTES_INTEGRANTES = {
+    "Jerlinson Fabián Ramos Galíndez": (
+        "Validación de los contenedores Docker, pruebas con node:test, análisis de Codeship y GitHub Actions, y revisión del documento. "
+        "En el video presenta el Segmento 6.",
+        "Me pareció muy útil que una sola configuración en el repositorio levante los contenedores y pruebe todo con cada push, sin "
+        "mantener servidores propios."),
+}
+filas_resp = [[n, APORTES_INTEGRANTES[n][0] if n in APORTES_INTEGRANTES else
+               f"[[COMPLETAR (lo escribe {n}): sus responsabilidades en el proyecto y el segmento del video que presenta]]",
+               APORTES_INTEGRANTES[n][1] if n in APORTES_INTEGRANTES else
                f"[[COMPLETAR (lo escribe {n}): su opinión sobre el proyecto, de tres a cinco líneas]]"] for n in INTEGRANTES]
 filas_resp.append(["Carlos Fernando Guerra Arango",
                    f"Autor de los {len(HISTORIAL)} commits del historial: la API y sus pruebas, los contenedores, la publicación en GitHub, "
