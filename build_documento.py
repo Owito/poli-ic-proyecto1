@@ -1369,7 +1369,7 @@ parrafo(f"El enunciado pide consolidar las responsabilidades y las opiniones de 
         f"tutor insistió en ese punto en el encuentro del 23 de noviembre (Reyes Corredor, 2026). La Tabla {sig('tab')} las reúne. Las "
         "responsabilidades de Carlos Fernando Guerra Arango salen del historial de Git, en el que todos los commits están registrados con su "
         "usuario; las de los demás integrantes, incluido el segmento del video que presenta cada uno, y todas las opiniones las escribe o valida "
-        "cada persona. Según la consulta a la API de GitHub del 19 de noviembre de 2026, el repositorio tiene, además de la cuenta propietaria, "
+        "cada persona, salvo la fila de Leonardo Espinosa Rivera, que resume lo que presentó en el video de sustentación. Según la consulta a la API de GitHub del 19 de noviembre de 2026, el repositorio tiene, además de la cuenta propietaria, "
         "tres colaboradores con permiso de escritura.", keep=True)
 INTEGRANTES = ["Leonardo Espinosa Rivera", "Daniel Santiago Estupiñán Cruz", "Anyelo Brayan Galindo Delgado", "Jerlinson Fabián Ramos Galíndez"]
 # Lo que cada integrante escribió en la copia editable del documento que comparte el grupo, copiado literal.
@@ -1389,7 +1389,17 @@ APORTES_INTEGRANTES = {
     "Anyelo Brayan Galindo Delgado": (
         "Explicación de Travis CI, de su archivo .travis.yml y de sus planes. En el video presenta el Segmento 5.",
         "Aprendí que antes de escoger una herramienta en la nube hay que revisar su plan y sus costos, porque cambian."),
+    # Leonardo no envió texto: su fila resume lo que presentó en el video de sustentación del 1-dic-2026 (minutos 1:04 a
+    # 1:59), y la opinión va en tercera persona, como lo que destacó, no como frase suya.
+    "Leonardo Espinosa Rivera": (
+        "Presentación del repositorio en GitHub: los tres archivos que configuran la integración continua, la definición de "
+        "los contenedores y el historial de commits integrado con pull requests. En el video presenta el Segmento 2.",
+        "En la sustentación destacó que el repositorio guarda la definición de los contenedores y no las imágenes, de modo que "
+        "cualquier integrante clona el proyecto y con un solo comando tiene el mismo ambiente."),
 }
+OPINION_CARLOS = ("Para mí, la integración continua es la tranquilidad de que cada cambio se prueba solo antes de llegar a la "
+                  "rama principal. La lección más útil fue que una prueba que falla no puede dejar recursos abiertos: los "
+                  "tiempos límite deben estar en el pipeline desde el primer día.")
 filas_resp = [[n, APORTES_INTEGRANTES[n][0] if n in APORTES_INTEGRANTES else
                f"[[COMPLETAR (lo escribe {n}): sus responsabilidades en el proyecto y el segmento del video que presenta]]",
                APORTES_INTEGRANTES[n][1] if n in APORTES_INTEGRANTES else
@@ -1397,7 +1407,7 @@ filas_resp = [[n, APORTES_INTEGRANTES[n][0] if n in APORTES_INTEGRANTES else
 filas_resp.append(["Carlos Fernando Guerra Arango",
                    f"Autor de los {len(HISTORIAL)} commits del historial: la API y sus pruebas, los contenedores, la publicación en GitHub, "
                    "Jenkins, Travis CI, GitHub Actions y el documento de las tres partes.",
-                   "[[COMPLETAR (lo escribe Carlos Fernando Guerra Arango): su opinión sobre el proyecto, de tres a cinco líneas]]"])
+                   OPINION_CARLOS])
 TABLA_RESP = sig("tab")
 tabla("Responsabilidades y opiniones de los integrantes", ["Integrante", "Responsabilidades", "Opinión"], filas_resp, [1.5, 2.6, 2.4])
 
