@@ -1368,8 +1368,8 @@ titulo("Responsabilidades y opiniones", 2)
 parrafo(f"El enunciado pide consolidar las responsabilidades y las opiniones de los integrantes (Politécnico Grancolombiano, s. f.), y el "
         f"tutor insistió en ese punto en el encuentro del 23 de noviembre (Reyes Corredor, 2026). La Tabla {sig('tab')} las reúne. Las "
         "responsabilidades de Carlos Fernando Guerra Arango salen del historial de Git, en el que todos los commits están registrados con su "
-        "usuario; las de los demás integrantes, incluido el segmento del video que presenta cada uno, y todas las opiniones las escribe cada "
-        "persona. Según la consulta a la API de GitHub del 19 de noviembre de 2026, el repositorio tiene, además de la cuenta propietaria, "
+        "usuario; las de los demás integrantes, incluido el segmento del video que presenta cada uno, y todas las opiniones las escribe o valida "
+        "cada persona. Según la consulta a la API de GitHub del 19 de noviembre de 2026, el repositorio tiene, además de la cuenta propietaria, "
         "tres colaboradores con permiso de escritura.", keep=True)
 INTEGRANTES = ["Leonardo Espinosa Rivera", "Daniel Santiago Estupiñán Cruz", "Anyelo Brayan Galindo Delgado", "Jerlinson Fabián Ramos Galíndez"]
 # Lo que cada integrante escribió en la copia editable del documento que comparte el grupo, copiado literal.
@@ -1380,6 +1380,15 @@ APORTES_INTEGRANTES = {
         "En el video presenta el Segmento 6.",
         "Me pareció muy útil que una sola configuración en el repositorio levante los contenedores y pruebe todo con cada push, sin "
         "mantener servidores propios."),
+    # Daniel y Brayan: propuesta enviada al grupo el 1-dic-2026 y aceptada por cada uno ese día ("Todo ok" y "Ok, por mi
+    # está bien"); texto igual al de la propuesta.
+    "Daniel Santiago Estupiñán Cruz": (
+        "Explicación de los dos contenedores, la API y la base de datos, y de cómo se comunican. En el video presenta el "
+        "Segmento 3.",
+        "Me quedo con que, con Docker, el proyecto funciona igual en el equipo de cualquiera, con un solo comando."),
+    "Anyelo Brayan Galindo Delgado": (
+        "Explicación de Travis CI, de su archivo .travis.yml y de sus planes. En el video presenta el Segmento 5.",
+        "Aprendí que antes de escoger una herramienta en la nube hay que revisar su plan y sus costos, porque cambian."),
 }
 filas_resp = [[n, APORTES_INTEGRANTES[n][0] if n in APORTES_INTEGRANTES else
                f"[[COMPLETAR (lo escribe {n}): sus responsabilidades en el proyecto y el segmento del video que presenta]]",
