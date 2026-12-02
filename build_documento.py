@@ -53,7 +53,7 @@ RAMA_PUBLICADA = True
 URL_RAMA = "https://github.com/Owito/poli-ic-proyecto1/tree/poli-trabajos/ic-entrega3-travis-codeship"
 EJECUCION_ACTIONS = "45919779652"
 URL_EJECUCION = f"https://github.com/Owito/poli-ic-proyecto1/actions/runs/{EJECUCION_ACTIONS}"
-ENLACE_VIDEO = ""
+ENLACE_VIDEO = "https://youtu.be/AVbVrHR34-U"  # ✅ 1-dic-2026: sin sesión, oEmbed 200 y playabilityStatus OK (14:48, no listado)
 # TRAVIS_EN_LA_NUBE: False = el documento explica que la ejecución en la nube es la de GitHub Actions (el tutor lo admitió en el
 # encuentro del escenario 7, 30-nov-2026 [00:14:47] a [00:16:11], poli-grabaciones-2s2026\ic\ic-esc7-2026-11-30.txt:81-90).
 # Poner True solo si se activan créditos de Travis CI y se agrega la captura del build en travis-ci.com.
